@@ -9,7 +9,7 @@ with full observability and an automated evaluation harness.
 Built as the capstone for the Synapse "Master Agentic AI" certification and as an
 AI-engineering portfolio project.
 
-**Live demo (chatbot):** https://research-assistant-ui-969189630215.us-central1.run.app — a Streamlit chat UI over the API. Backend API: https://research-assistant-969189630215.us-central1.run.app (`GET /health`, `POST /ask {"question": "..."}`).
+**Demo video:** [watch on Google Drive](https://drive.google.com/file/d/1iuymP9Rye5_lOXYtwOsoYmT0ST1hsgeO/view) (22 min). Live runs start at 10:16, the Cloud Run deployment at 18:46. The hosted demo is offline (Cloud Run billing paused November 2026).
 
 ---
 
@@ -218,12 +218,7 @@ span carrying its own latency and token counts._
 
 ## Deployment
 
-Two Cloud Run services:
-
-- **Chatbot UI (demo):** https://research-assistant-ui-969189630215.us-central1.run.app
-  — a thin Streamlit chat client ([ui/](ui/)).
-- **API (backend):** https://research-assistant-969189630215.us-central1.run.app
-  — FastAPI `/ask` + `/health`. Public, capped at 3 instances, scales to zero when idle.
+The hosted Cloud Run demo (Streamlit chat UI + FastAPI `/ask` and `/health`) is currently offline because billing was paused in November 2026. The [demo video](https://drive.google.com/file/d/1iuymP9Rye5_lOXYtwOsoYmT0ST1hsgeO/view) shows the deployed API answering a question (from 18:46). The Streamlit client lives in [ui/](ui/).
 
 The API is containerized for **Google Cloud Run** ([Dockerfile](Dockerfile)):
 a `uv`-based image built from `uv.lock`, with the prebuilt FAISS index baked in
@@ -242,7 +237,7 @@ gcloud run deploy research-assistant --source . --region us-central1 \
 # Demo UI — separate lean service that points at the API
 gcloud run deploy research-assistant-ui --source ui --region us-central1 \
   --allow-unauthenticated --memory 512Mi \
-  --set-env-vars API_URL=https://research-assistant-969189630215.us-central1.run.app
+  --set-env-vars API_URL=<api-url>
 ```
 
 ---
